@@ -6,8 +6,7 @@ import { Colors, Spacing } from '../constants/Colors';
 import ScreenLayout from '../components/ScreenLayout';
 import MainButton from '../components/MainButton';
 import { RootStackParamList } from '../navigation/AppNavigator';
-
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import BottomNavigationBar from '../components/BottomNavigationBar';
 
 type HomeScreenNavigationProp = StackNavigationProp<RootStackParamList, 'Home'>;
 
@@ -19,23 +18,33 @@ export default function HomeScreen() {
       <Text style={styles.appTitle}>TrueHabits</Text>
       <Text style={styles.subtitle}>Your authentic wellness community</Text>
       
-      <MainButton
-        title="📚 Catalog"
-        onPress={() => navigation.navigate('Catalog')}
-        style={styles.mainButton}
-      />
+      <View style={styles.buttonRow}>
+        <MainButton
+          title="📚 Catalog"
+          onPress={() => navigation.navigate('Catalog')}
+          style={styles.gridButton}
+        />
+        
+        <MainButton
+          title="📝 My Routines"
+          onPress={() => navigation.navigate('MyRoutines')}
+          style={styles.gridButton}
+        />
+      </View>
       
-      <MainButton
-        title="📝 My Routines"
-        onPress={() => navigation.navigate('MyRoutines')}
-        style={styles.mainButton}
-      />
-      
-      <MainButton
-        title="👥 Currently Following"
-        onPress={() => navigation.navigate('CurrentlyFollowing')}
-        style={styles.mainButton}
-      />
+      <View style={styles.buttonRow}>
+        <MainButton
+          title="👥 Following"
+          onPress={() => navigation.navigate('CurrentlyFollowing')}
+          style={styles.gridButton}
+        />
+        <MainButton
+          title="⚙️ Settings"
+          onPress={() => navigation.navigate('CurrentlyFollowing')}
+          style={styles.gridButton}
+        />
+      </View>
+
     </View>
   );
   const WhiteSection = () => (
@@ -67,15 +76,11 @@ export default function HomeScreen() {
         </View>
       </View>
       
-      <MainButton
-        title="🔍 Search Routines"
-        onPress={() => navigation.navigate('Search')}
-        style={[styles.mainButton, styles.searchButton]}
-      />
+      <BottomNavigationBar activeTab='home'/>
     </View>
   );
 
-  return <ScreenLayout redSection={<RedSection />} whiteSection={<WhiteSection />} />;
+  return <ScreenLayout children = {undefined} redSection={<RedSection />} whiteSection={<WhiteSection />} />;
 }
 const styles = StyleSheet.create({
   redContent: {
@@ -104,10 +109,24 @@ const styles = StyleSheet.create({
     width: '100%',
     marginVertical: Spacing.sm,
   },
+  buttonRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginVertical: Spacing.sm,
+    gap: 10,
+  },
+  gridButton: {
+    flex: 1,
+    height: 100,
+    alignContent: 'center',
+    textAlign: 'center',
+    marginVertical: 0,
+  },
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: Colors.black,
+    color: Colors.mBlack,
     marginBottom: Spacing.md,
   },
   progressContainer: {
@@ -128,7 +147,7 @@ const styles = StyleSheet.create({
   progressPercent: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: Colors.black,
+    color: Colors.mBlack,
   },
   progressBar: {
     height: 8,
@@ -152,7 +171,7 @@ const styles = StyleSheet.create({
   statNumber: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: Colors.black,
+    color: Colors.mBlack,
   },
   statLabel: {
     fontSize: 12,

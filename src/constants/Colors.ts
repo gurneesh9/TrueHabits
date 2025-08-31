@@ -2,7 +2,8 @@ export const Colors = {
   // Main brand colors based on your wireframe design
   primary: '#dc2626', // Red for top sections
   white: '#ffffff',   // White for bottom sections
-  black: '#1a1a1a',   // Matte black for interactive elements
+  mBlack: '#0f0f0f',   // Matte black for interactive elements
+  black: '#0f0f0f',
   
   // Supporting colors
   gray: '#666666',

@@ -40,12 +40,13 @@ export default function MainButton({
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: Colors.black,
+    backgroundColor: Colors.mBlack,
     paddingVertical: 15,
     paddingHorizontal: 20,
     borderRadius: BorderRadius.md,
     marginVertical: Spacing.sm,
     alignItems: 'center',
+    justifyContent: 'center',
     shadowColor: Colors.black,
     shadowOffset: {
       width: 0,
@@ -62,7 +63,7 @@ const styles = StyleSheet.create({
   },
   text: {
     color: Colors.white,
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '600',
   },
   secondaryText: {

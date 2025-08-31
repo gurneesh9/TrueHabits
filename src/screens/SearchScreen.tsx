@@ -6,6 +6,7 @@ import { Colors, Spacing, BorderRadius } from '../constants/Colors';
 import ScreenLayout from '../components/ScreenLayout';
 import MainButton from '../components/MainButton';
 import { RootStackParamList } from '../navigation/AppNavigator';
+import BottomNavigationBar from '../components/BottomNavigationBar';
 
 type SearchScreenNavigationProp = StackNavigationProp<RootStackParamList, 'Search'>;
 
@@ -88,6 +89,7 @@ export default function SearchScreen() {
     </View>
   );
   const WhiteSection = () => (
+    <View style={{flex: 1}}>
     <ScrollView style={styles.whiteContent} showsVerticalScrollIndicator={false}>
       {mockRoutines.map((routine) => (
         <TouchableOpacity
@@ -114,9 +116,12 @@ export default function SearchScreen() {
         </TouchableOpacity>
       ))}
     </ScrollView>
+    <BottomNavigationBar activeTab='search'/>
+    </View>
+
   );
 
-  return <ScreenLayout redSection={<RedSection />} whiteSection={<WhiteSection />} />;
+  return <ScreenLayout children={undefined} redSection={<RedSection />} whiteSection={<WhiteSection />} />;
 }
 const styles = StyleSheet.create({
   redContent: {
